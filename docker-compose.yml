@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: ayush
+      POSTGRES_PASSWORD: Ayush@756
+      POSTGRES_DB: inventory
+    ports:
+      - "5432:5432"
+    networks:
+      - inventory-network
+    volumes:
+      - inventory-product:/var/lib/postgresql/18/docker
+
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    networks:
+      - inventory-network
+
+networks:
+  inventory-network:
+    driver: bridge
+
+volumes:
+  inventory-product:
